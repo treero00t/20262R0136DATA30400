@@ -31,27 +31,30 @@
 
 ### 2. 가중치 준비 및 실행
 
-비공개 저장소에서는 읽기 권한이 있는 계정으로 GitHub CLI에 로그인한다. 직접 내려받으려면 [bi.pt](https://github.com/treero00t/20262R0136DATA30400/releases/download/v1/bi.pt)와 [cross.pt](https://github.com/treero00t/20262R0136DATA30400/releases/download/v1/cross.pt)를 모두 저장소 최상위의 `outputs_14/` 폴더에 넣는다.
+학습된 모델의 용량이 커서 Google Drive에 별도로 저장했다.
 
-저장소 최상위에서 다음 명령을 실행한다.
+(https://drive.google.com/drive/folders/1AwmVjKnbh-uK6RdDcRLgLugaEsVg3JhA?usp=sharing)
 
-```bash
-bash run.sh
-```
-
-스크립트는 [v1 릴리스](https://github.com/treero00t/20262R0136DATA30400/releases/tag/v1)에서 누락된 가중치만 내려받고 두 파일의 SHA-256을 확인한 뒤 노트북을 실행한다.
-
-Jupyter에서 직접 실행하려면 `bash run.sh --weights-only`로 가중치만 준비한 후 `DATA304_Replay.ipynb`를 새 GPU 커널에서 열고 Run All을 선택한다.
-
-<details>
-<summary>가중치 파일별 SHA-256 확인</summary>
-
-| 파일 | SHA-256 |
+| 파일명 | 설명 |
 |---|---|
-| bi.pt | 857f7196033cc2881fd5df78aea79e3d831e6737c23e39023fc49d756d31a618 |
-| cross.pt | a71fb495f702520d0bd19a1ff18816f54771c95048046d58118cf0f7894fd366 |
+| bi.pt | 학습된 Bi-Encoder 가중치 |
+| cross.pt | 학습된 Cross-Encoder 가중치 |
 
-</details>
+두 파일을 다운로드한 후 저장소 최상위에
+`outputs_14` 폴더를 생성하고 다음과 같이 배치합니다.
+
+- outputs_14/bi.pt
+- outputs_14/cross.pt
+
+데이터와 모델 준비가 완료되면 아래 명령어를 실행합니다.
+
+    bash run.sh
+
+저장된 모델을 사용하여 별도의 재학습 없이
+검증 및 테스트 데이터에 대한 예측을 수행합니다.
+
+Jupyter Notebook 환경에서는 DATA304_Replay.ipynb를
+열고 Run All을 선택하여 동일한 과정을 실행할 수 있습니다.
 
 ### 3. 결과 확인
 
