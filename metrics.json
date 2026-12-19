@@ -1,0 +1,25 @@
+{
+  "hits10": {
+    "bm25": 452,
+    "bi": 766,
+    "first": 879,
+    "cross": 966,
+    "final": 976
+  },
+  "first_hits30": 1254,
+  "transitions": {
+    "gained": 148,
+    "lost": 51,
+    "both_hit": 828,
+    "both_miss": 973
+  },
+  "expected_hits10": {
+    "bm25": 452,
+    "bi": 766,
+    "first": 879,
+    "cross": 966,
+    "final": 976
+  },
+  "aggregate_match": true,
+  "n": 2000
+}
